@@ -5,9 +5,25 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Say hello
-        run: echo "Hello, world! Commit ${{ github.sha }} on ${{ github.ref_name }}"
+        run: |
+          echo "Hello, world! Commit ${{ github.sha }} on ${{ github.ref_name }}"
+          node --version
+          echo "Hello, world from run ${{ github.run_id }}" > hello.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hello-output
+          path: hello.txt
 
   report:
     runs-on: ubuntu-latest
